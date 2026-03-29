@@ -1,131 +1,133 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, MessageSquare, ArrowRight, CheckCircle, Loader2 } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { useBrain } from '../Theme/Theme'; 
+import { Mail, ArrowRight, Calendar, Zap, Shield, Sparkles } from 'lucide-react';
 
-const Contact = ({ isDarkMode }) => {
-  const [status, setStatus] = useState("idle"); // idle, sending, success, error
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus("sending");
-
-    const formData = new FormData(e.target);
-    formData.append("access_key", "YOUR_ACCESS_KEY_HERE"); // Put your Web3Forms key here
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData
-      });
-
-      const data = await response.json();
-
-      if (data.success) {
-        setStatus("success");
-        e.target.reset();
-      } else {
-        setStatus("error");
-      }
-    } catch (error) {
-      setStatus("error");
-    }
-  };
+const Contact = () => {
+  const { openModal, isDarkMode } = useBrain(); 
 
   return (
-    <section id="contact" className={`py-24 transition-colors duration-500 scroll-mt-20 ${isDarkMode ? 'bg-[#050505] text-white' : 'bg-white text-black'}`}>
-      <div className="container mx-auto px-6">
-        <div className="max-w-5xl mx-auto">
+    <section 
+      id="contact" 
+      className={`py-32 transition-colors duration-700 relative overflow-hidden z-0 ${
+        isDarkMode ? '!bg-[#0a0a0a] !text-white' : '!bg-[#ffffff] !text-black'
+      }`}
+    >
+      
+      {/* Subtle Background Glow - Emerald soft glow for dark mode */}
+      {isDarkMode && (
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none" />
+      )}
+
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-6xl mx-auto">
+          
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             
-            {/* Left Side Info */}
-            <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <h2 className="text-5xl md:text-6xl font-black uppercase italic tracking-tighter leading-none mb-6">
-                Let’s build your <br />
-                <span className="text-emerald-500 underline decoration-1 underline-offset-8">Next Big Move</span>
+            {/* Left Side: The Vision */}
+            <motion.div 
+              initial={{ opacity: 0, x: -30 }} 
+              whileInView={{ opacity: 1, x: 0 }} 
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <div className="flex items-center gap-2 text-emerald-500 mb-8">
+                <Sparkles size={18} />
+                <span className="text-[10px] font-mono font-black tracking-[0.3em] uppercase underline underline-offset-8 decoration-emerald-500/20">
+                  Available for Q2 2026
+                </span>
+              </div>
+
+              {/* ADDED FONT-EDITORIAL HERE */}
+              <h2 className="text-6xl md:text-8xl font-black uppercase italic tracking-tighter leading-[0.85] mb-10 font-editorial">
+                Ready to <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-600">Scale Up?</span>
               </h2>
-              <p className={`text-lg mb-8 leading-relaxed ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-                Bridge the gap between strategy and execution. Send a message and let's start the engine.
+
+              <p className={`text-xl md:text-2xl font-medium leading-relaxed mb-12 max-w-md ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                Stop fighting manual tasks. Build a system that <span className={`font-bold ${isDarkMode ? 'text-white' : 'text-black'}`}>converts, automates, and scales</span> while you stay offline.
               </p>
-              <div className="space-y-6">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500"><Mail size={20} /></div>
+              
+              <motion.a 
+                href="mailto:contact@jaybenitez.xyz"
+                whileHover={{ x: 10 }}
+                className={`inline-flex items-center gap-6 p-2 pr-10 rounded-full border transition-all ${
+                  isDarkMode 
+                    ? '!bg-[#050505] border-white/5 hover:border-emerald-500/30 shadow-2xl' 
+                    : 'bg-white border-black/10 shadow-sm hover:shadow-md'
+                }`}
+              >
+                <div className="w-16 h-16 rounded-full bg-emerald-500 flex items-center justify-center text-black shadow-lg shadow-emerald-500/20">
+                  <Mail size={28} />
+                </div>
+                <div>
+                  <p className="text-[9px] uppercase font-black tracking-widest opacity-50 mb-1">Direct Access</p>
+                  <p className="text-xl font-bold tracking-tight">contact@jaybenitez.xyz</p>
+                </div>
+              </motion.a>
+            </motion.div>
+
+            {/* Right Side: The Premium Card */}
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }} 
+              whileInView={{ opacity: 1, scale: 1 }} 
+              viewport={{ once: true }}
+              className={`p-1.5 rounded-[3.5rem] transition-all duration-500 ${
+                isDarkMode ? 'bg-gradient-to-br from-white/10 to-transparent' : 'bg-gradient-to-br from-black/5 to-transparent'
+              }`}
+            >
+              <div className={`p-10 md:p-14 rounded-[3.2rem] relative overflow-hidden transition-colors duration-500 shadow-2xl ${
+                isDarkMode ? '!bg-[#050505]' : 'bg-white shadow-emerald-500/5'
+              }`}>
+                
+                {/* Decorative Zap Background */}
+                <div className={`absolute -top-10 -right-10 opacity-[0.03] transition-opacity group-hover:opacity-10 ${isDarkMode ? 'text-emerald-500' : 'text-black'}`}>
+                  <Zap size={280} />
+                </div>
+
+                <div className="relative z-10 space-y-10">
                   <div>
-                    <p className="text-[10px] uppercase font-bold tracking-widest opacity-50">Email Me</p>
-                    <p className="text-lg font-medium tracking-tight">jvbenitez404@gmail.com</p>
+                    {/* ADDED FONT-EDITORIAL HERE */}
+                    <h3 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter mb-4 font-editorial">
+                      The Strategy Session
+                    </h3>
+                    <p className={`text-sm md:text-base leading-relaxed ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+                      Zero fluff. We deep-dive into your current workflow and map out an automated infrastructure designed for your specific industry.
+                    </p>
                   </div>
+
+                  <div className="space-y-6">
+                    {[
+                      { icon: <Calendar size={18}/>, text: "Instant Calendar Sync", sub: "Lock in your slot immediately" },
+                      { icon: <Zap size={18}/>, text: "Automation Map", sub: "I'll outline your tech-stack live" },
+                      { icon: <Shield size={18}/>, text: "Fixed Pricing", sub: "No hidden costs, ever" }
+                    ].map((item, i) => (
+                      <div key={i} className="flex items-start gap-5">
+                        <div className="mt-1 text-emerald-500 bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/10">{item.icon}</div>
+                        <div>
+                          <p className={`text-xs font-black uppercase tracking-widest ${isDarkMode ? 'text-white' : 'text-black'}`}>{item.text}</p>
+                          <p className="text-[10px] opacity-40 font-bold uppercase mt-1 tracking-wider">{item.sub}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <motion.button
+                    whileHover={{ scale: 1.02, backgroundColor: '#10b981', color: '#000' }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={openModal}
+                    className={`w-full flex items-center justify-center gap-4 py-6 rounded-2xl font-black uppercase tracking-[0.2em] text-xs transition-all shadow-xl ${
+                      isDarkMode ? 'bg-white text-black hover:shadow-emerald-500/20' : 'bg-black text-white'
+                    }`}
+                  >
+                    Build My System <ArrowRight size={20}/>
+                  </motion.button>
+
+                  
                 </div>
               </div>
             </motion.div>
 
-            {/* Right Side: Animated Form Container */}
-            <div className={`relative p-8 md:p-10 border rounded-2xl overflow-hidden transition-all duration-500 ${isDarkMode ? 'bg-white/[0.02] border-white/10' : 'bg-gray-50 border-black/5 shadow-2xl'}`}>
-              
-              <AnimatePresence mode="wait">
-                {status === "success" ? (
-                  // SUCCESS STATE
-                  <motion.div 
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="flex flex-col items-center justify-center py-12 text-center"
-                  >
-                    <div className="w-20 h-20 bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-500 mb-6">
-                      <CheckCircle size={48} />
-                    </div>
-                    <h3 className="text-2xl font-black uppercase italic italic mb-2">Message Received</h3>
-                    <p className="opacity-60 mb-8">System check: Stable. I'll get back to you within 24 hours.</p>
-                    <button 
-                      onClick={() => setStatus("idle")}
-                      className="text-emerald-500 font-bold uppercase tracking-widest text-xs hover:underline"
-                    >
-                      Send another message
-                    </button>
-                  </motion.div>
-                ) : (
-                  // FORM STATE
-                  <motion.form 
-                    key="form"
-                    onSubmit={handleSubmit}
-                    exit={{ opacity: 0, y: -20 }}
-                    className="space-y-6"
-                  >
-                    <div>
-                      <label className="block text-xs font-bold mb-2 uppercase tracking-widest opacity-70">Your Name</label>
-                      <input type="text" name="name" required placeholder="John Doe" className={`w-full bg-transparent border-b-2 py-3 focus:outline-none focus:border-emerald-500 transition-colors ${isDarkMode ? 'border-white/10 text-white' : 'border-gray-300 text-black'}`} />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold mb-2 uppercase tracking-widest opacity-70">Work Email</label>
-                      <input type="email" name="email" required placeholder="john@company.com" className={`w-full bg-transparent border-b-2 py-3 focus:outline-none focus:border-emerald-500 transition-colors ${isDarkMode ? 'border-white/10 text-white' : 'border-gray-300 text-black'}`} />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold mb-2 uppercase tracking-widest opacity-70">Message</label>
-                      <textarea name="message" required rows="4" placeholder="Tell me about your project..." className={`w-full bg-transparent border-b-2 py-3 focus:outline-none focus:border-emerald-500 transition-colors resize-none ${isDarkMode ? 'border-white/10 text-white' : 'border-gray-300 text-black'}`} />
-                    </div>
-
-                    <motion.button
-                      disabled={status === "sending"}
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      type="submit"
-                      className="group w-full flex items-center justify-center gap-3 bg-emerald-500 text-black px-8 py-4 font-black uppercase italic tracking-widest text-sm rounded-full transition-all hover:bg-emerald-400 disabled:opacity-50"
-                    >
-                      {status === "sending" ? (
-                        <Loader2 className="animate-spin" size={20} />
-                      ) : (
-                        <>
-                          Send Message
-                          <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-                        </>
-                      )}
-                    </motion.button>
-                    {status === "error" && <p className="text-red-500 text-xs text-center">Connection error. Please try again.</p>}
-                  </motion.form>
-                )}
-              </AnimatePresence>
-
-            </div>
           </div>
         </div>
       </div>

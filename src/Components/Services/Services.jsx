@@ -1,232 +1,153 @@
 import React from 'react';
-import { Layout, Settings, Target, Zap, Mail, Video, CreditCard, Code, Cpu, Film, Palette } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Layout, Zap, MousePointerClick, Sparkles } from 'lucide-react';
+import { useBrain } from '../Theme/Theme'; 
 
 const Services = () => {
+  const { isDarkMode, openModal } = useBrain();
+
   const services = [
     {
-      title: "FUNNEL STRATEGY",
-      subtitle: "& SYSTEM DESIGN",
-      description: "Mapping out high-performance architectures that turn cold traffic into loyal customers.",
-      icon: <Layout className="w-6 h-6" />,
+      title: "Web Design",
+      category: "Aesthetics",
+      subtitle: "BEAUTIFUL UI",
+      description: "Clean, high-end websites built with React. Minimalist UI that makes your brand look established.",
+      icon: <Layout className="w-5 h-5 md:w-6 md:h-6" />,
+      tags: ["React", "UI"]
     },
     {
-      title: "SYSTEME.IO",
-      subtitle: "TECHNICAL BUILD",
-      description: "End-to-end implementation of complex automations and email sequencing logic.",
-      icon: <Settings className="w-6 h-6" />,
+      title: "Lead Capture",
+      category: "Conversion",
+      subtitle: "FRICTIONLESS",
+      description: "Custom-engineered forms that don't just collect data—they start conversations automatically.",
+      icon: <MousePointerClick className="w-5 h-5 md:w-6 md:h-6" />,
+      tags: ["Logic", "Flow"]
     },
     {
-      title: "CONVERSION",
-      subtitle: "PSYCHOLOGY",
-      description: "Data-driven UI/UX using conversion triggers to maximize revenue per click.",
-      icon: <Target className="w-6 h-6" />,
+      title: "Automation",
+      category: "Efficiency",
+      subtitle: "24/7 ASSISTANT",
+      description: "Leads hit, emails send, and everything syncs to Google Sheets instantly while you sleep.",
+      icon: <Zap className="w-5 h-5 md:w-6 md:h-6" />,
+      tags: ["Apps Script", "Sync"]
     },
   ];
 
-  const integrations = [
-    { name: "Systeme.io", icon: <Zap size={16} /> },
-    { name: "Gmail", icon: <Mail size={16} /> },
-    { name: "Zoom", icon: <Video size={16} /> },
-    { name: "Stripe", icon: <CreditCard size={16} /> },
-  ];
-
-  const otherSkills = [
-    { name: "Javascript", icon: <Code size={16} /> },
-    { name: "React JS", icon: <Cpu size={16} /> },
-    { name: "Capcut", icon: <Film size={16} /> },
-    { name: "Photoshop", icon: <Palette size={16} /> },
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { 
-        staggerChildren: 0.15,
-        delayChildren: 0.1 
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30, scale: 0.95 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      scale: 1,
-      transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } 
-    }
+  const itemVars = {
+    hidden: { y: 20, opacity: 0 },
+    visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }
   };
 
   return (
     <section 
       id="services" 
-      className="relative pt-20 overflow-hidden min-h-screen flex flex-col justify-between scroll-mt-20 bg-[#050505] text-white"
+      className={`relative py-20 md:py-32 overflow-hidden transition-colors duration-1000 ${
+        isDarkMode ? 'bg-[#050505] text-white' : 'bg-[#f8f9fa] text-slate-900'
+      }`}
     >
-      
-      <style>
-        {`
-          @keyframes ticker {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-          }
-          .animate-ticker {
-            animation: ticker 30s linear infinite;
-          }
-        `}
-      </style>
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className={`absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] rounded-full blur-[100px] md:blur-[120px] opacity-10 ${isDarkMode ? 'bg-emerald-500' : 'bg-emerald-400'}`} />
+      </div>
 
-      {/* Background Logic Grid */}
-      <div 
-        className="absolute inset-0 opacity-[0.1]" 
-        style={{ 
-          backgroundImage: `radial-gradient(#22c55e 0.5px, transparent 0.5px)`, 
-          backgroundSize: '30px 30px' 
-        }}
-      />
-      
-      {/* Decorative Glow */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 blur-[120px] rounded-full bg-emerald-500/5 opacity-100"></div>
-
-      <div className="container mx-auto px-6 relative z-10 flex-grow">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
         
         {/* Header Section */}
-        <motion.div 
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false, amount: 0.3 }} 
-          transition={{ duration: 0.8 }}
-          className="mb-14"
-        >
-          <span className="font-mono text-xs tracking-[0.4em] uppercase mb-4 block text-emerald-500">
-            [ System Capabilities ]
-          </span>
-          <h2 className="text-5xl md:text-7xl font-black italic uppercase tracking-tighter leading-none">
-            ENGINEERED <br /> 
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-700">
-              FOR SCALE
-            </span>
-          </h2>
-        </motion.div>
+        <header className="flex flex-col mb-16 md:mb-24 gap-6">
+          <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="flex items-center gap-2"
+          >
+            <div className="h-[1px] w-8 md:w-12 bg-emerald-500/50" />
+            <span className="text-emerald-500 font-bold text-[10px] tracking-[0.3em] uppercase">The Workflow</span>
+          </motion.div>
+          
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-5xl md:text-8xl font-black tracking-tighter leading-[0.9] font-editorial italic"
+          >
+            Systems that <br /> 
+            <span className="text-emerald-500">work for you.</span>
+          </motion.h2>
+        </header>
 
-        {/* Services Cards Grid */}
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false, amount: 0.1 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-1 mb-12"
-        >
-          {services.map((service, index) => (
+        {/* --- BENTO GRID: 2 COLUMNS ON MOBILE --- */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-10">
+          {services.map((service, idx) => (
             <motion.div 
-              key={index} 
-              variants={itemVariants}
-              className="group relative p-10 transition-all duration-500 overflow-hidden border bg-black/40 border-white/5 hover:bg-white/[0.02]"
+              key={idx}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={itemVars}
+              whileHover={{ y: -8 }}
+              className={`group relative flex flex-col p-5 md:p-10 rounded-[1.5rem] md:rounded-[2.5rem] border transition-all duration-500 ${
+                isDarkMode 
+                  ? 'bg-white/[0.02] border-white/5 hover:bg-white/[0.04] hover:border-emerald-500/20' 
+                  : 'bg-white border-black/[0.03] shadow-sm hover:shadow-xl'
+              } ${idx === 2 ? 'col-span-2 md:col-span-1' : ''}`} // Makes the 3rd item wide on mobile to complete the bento look
             >
-              <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-
-              <div className="relative z-10">
-                <div className="mb-8 text-emerald-500 group-hover:scale-110 transition-transform duration-500">
+              <div className="flex justify-between items-start mb-6 md:mb-10">
+                <div className="w-10 h-10 md:w-14 md:h-14 flex items-center justify-center rounded-xl md:rounded-2xl bg-emerald-500/10 text-emerald-500 group-hover:bg-emerald-500 group-hover:text-black transition-colors">
                   {service.icon}
                 </div>
-                <h3 className="text-xs font-mono mb-3 tracking-widest uppercase text-emerald-500/60">
-                  0{index + 1} //
-                </h3>
-                <h4 className="text-2xl md:text-3xl font-bold leading-tight mb-1 uppercase tracking-tight italic">
-                  {service.title}
-                </h4>
-                <p className="font-bold text-sm mb-6 tracking-normal uppercase italic text-emerald-400">
-                  {service.subtitle}
-                </p>
-                <p className="leading-relaxed text-sm md:text-base transition-colors duration-500 text-gray-400 group-hover:text-gray-200">
-                  {service.description}
-                </p>
+                <span className="hidden xs:block text-[8px] md:text-[10px] font-black uppercase tracking-wider text-emerald-500 bg-emerald-500/5 px-2 py-1 rounded border border-emerald-500/10">
+                  {service.category}
+                </span>
+              </div>
+              
+              <h3 className="text-xl md:text-3xl font-black mb-1 md:mb-2 tracking-tight font-editorial italic group-hover:text-emerald-500 transition-colors">
+                {service.title}
+              </h3>
+              <p className="text-[8px] md:text-[10px] font-bold tracking-widest uppercase text-emerald-500/60 mb-3 md:mb-6">
+                {service.subtitle}
+              </p>
+              
+              <p className={`text-[11px] md:text-base leading-relaxed mb-6 font-medium line-clamp-3 md:line-clamp-none ${
+                isDarkMode ? 'text-gray-400' : 'text-gray-500'
+              }`}>
+                {service.description}
+              </p>
+
+              <div className="mt-auto flex flex-wrap gap-1 md:gap-2">
+                {service.tags.map(tag => (
+                  <span key={tag} className={`text-[7px] md:text-[9px] font-bold uppercase tracking-widest px-2 md:px-4 py-1 rounded-full border ${
+                    isDarkMode ? 'border-white/5 bg-white/5 text-white/40' : 'border-black/5 bg-slate-50 text-slate-400'
+                  }`}>
+                    {tag}
+                  </span>
+                ))}
               </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Bottom Section: Integrations & Tech Stack */}
+        {/* High-Impact Bottom CTA */}
         <motion.div 
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.8 }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start border-t pt-12 pb-20 border-white/10"
+          viewport={{ once: true }}
+          className="mt-24 md:mt-40 text-center"
         >
-          {/* Left Column: Integrations */}
-          <div className="w-full">
-            <p className="text-sm font-bold uppercase tracking-wider mb-6 text-gray-400">
-              Verified Integrations
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {integrations.map((tool, i) => (
-                <motion.div 
-                  key={i} 
-                  whileHover={{ y: -5, scale: 1.05 }}
-                  className="flex items-center gap-3 px-5 py-3 border transition-all bg-white/[0.03] border-white/10"
-                >
-                  <span className="text-emerald-500">{tool.icon}</span>
-                  <span className="text-xs font-black uppercase tracking-widest">
-                    {tool.name}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
+          <div className="inline-flex p-3 md:p-4 rounded-2xl bg-emerald-500/10 mb-6 md:mb-10">
+            <Sparkles className="w-6 h-6 md:w-8 md:h-8 text-emerald-500" />
           </div>
-
-          {/* Right Column: Other Skills */}
-          <div className="w-full">
-            <p className="text-sm font-bold uppercase tracking-wider mb-6 text-gray-400">
-              Advanced Development Skills
-            </p>
-            <div className="flex flex-wrap gap-3 mb-6">
-              {otherSkills.map((tool, i) => (
-                <motion.div 
-                  key={i} 
-                  whileHover={{ y: -5, scale: 1.05 }}
-                  className="flex items-center gap-3 px-5 py-3 border transition-all bg-white/[0.03] border-white/10"
-                >
-                  <span className="text-emerald-500">{tool.icon}</span>
-                  <span className="text-xs font-black uppercase tracking-widest">
-                    {tool.name}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-
-            <div className="p-4 border-l-2 border-emerald-500/30 bg-white/[0.01]">
-              <p className="text-[16px] leading-relaxed font-mono italic text-gray-400">
-                <span className="text-emerald-500 font-bold not-italic mr-1">//</span>
-                "Beyond Systeme.io, I architect complex web solutions using 
-                <span className="text-white"> React.js and Custom JS logic</span> 
-                — ensuring your infrastructure is never limited."
-              </p>
-            </div>
-          </div>
+          <h2 className="text-3xl md:text-6xl font-black mb-6 md:mb-8 tracking-tighter font-editorial italic">
+            Ready to <span className="text-emerald-500">automate?</span>
+          </h2>
+          <motion.button 
+            whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(16, 185, 129, 0.2)" }}
+            whileTap={{ scale: 0.95 }}
+            onClick={openModal}
+            className="bg-emerald-500 text-black px-10 md:px-16 py-4 md:py-6 rounded-full font-black text-xs uppercase tracking-widest shadow-lg shadow-emerald-500/20"
+          >
+            Start Project
+          </motion.button>
         </motion.div>
       </div>
-
-      {/* --- CONTACT ME MARQUEE BANNER --- */}
-      <div className="relative w-full py-10 overflow-hidden border-y bg-[#0a0a0a] border-white/10">
-        <div className="flex animate-ticker whitespace-nowrap items-center">
-          {[0, 1].map((set) => (
-            <div key={set} className="flex items-center">
-              {[...Array(10)].map((_, i) => (
-                <div key={i} className="flex items-center">
-                  <span className="mx-12 font-black uppercase text-[6vw] md:text-[3vw] tracking-tighter italic text-white">
-                    Featured Projects
-                  </span>
-                  <div className="mx-4 w-3 h-3 rounded-full bg-white">
-                  </div>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
     </section>
   );
 };

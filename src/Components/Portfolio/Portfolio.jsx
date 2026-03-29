@@ -1,127 +1,178 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Sparkles, Laptop, Plus, ChevronDown } from 'lucide-react';
+import { useBrain } from '../Theme/Theme'; 
 
-const Work = ({ isDarkMode, onBackHome }) => {
-  // Mobile-safe marquee: uses percentages so it doesn't matter how wide the screen is
-  const marqueeVariants = {
-    animate: {
-      x: ["0%", "-50%"],
-      transition: {
-        x: {
-          repeat: Infinity,
-          repeatType: "loop",
-          duration: 15,
-          ease: "linear",
-        },
-      },
+const Portfolio = () => {
+  const { openModal, isDarkMode } = useBrain();
+  const [showAll, setShowAll] = useState(false);
+
+  const projects = [
+    {
+      title: "Fixitpro",
+      category: "Home Services",
+      description: "Bridging the gap between experts and homeowners.",
+      tags: ["Lead Capture", "UI"],
+      image: "/fixitpros.jpg",
+      link: "https://fixitpro-five.vercel.app/"
     },
+    {
+      title: "Wavy",
+      category: "Maintenance",
+      description: "Keep your sanctuary crystal clear without the hassle.",
+      tags: ["Framer", "Motion"],
+      image: "/wavy.jpg",
+      link: "https://wavy-ten.vercel.app/"
+    },
+    {
+      title: "Aurora Studios",
+      category: "Luxury Beauty",
+      description: "A premium digital experience for a high-end salon.",
+      tags: ["High-End", "Studio"],
+      image: "/aurora1.jpg",
+      link: "https://aurora-salon.vercel.app/"
+    },
+    {
+      title: "Aurora V2",
+      category: "Salon",
+      description: "Smooth booking meets elegant design.",
+      tags: ["Workflow", "API"],
+      image: "/aurora2.jpg",
+      link: "https://aurorasalonversion2.vercel.app/" 
+    },
+    {
+      title: "Seasonal Pros",
+      category: "Lawncare",
+      description: "Taking the stress out of home maintenance.",
+      tags: ["Booking", "Mobile"],
+      image: "/seasonalpros.jpg",
+      link: "https://seasonalpros.vercel.app/"
+    },
+    {
+      title: "S.A.W",
+      category: "Web App",
+      description: "Custom-crafted tools for complex daily tasks.",
+      tags: ["Automation", "Custom"],
+      image: "/saw.jpg",
+      link: "https://saw-pi.vercel.app/"
+    },
+    {
+      title: "E.F.W",
+      category: "Small Biz",
+      description: "Helping brands go live in record time.",
+      tags: ["Performance", "Minimal"],
+      image: "/efw.jpg",
+      link: "https://easyfastwebsites.vercel.app/"
+    }
+  ];
+
+  const visibleProjects = showAll ? projects : projects.slice(0, 6);
+
+  const containerVars = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+  };
+
+  const itemVars = {
+    hidden: { y: 20, opacity: 0 },
+    visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }
   };
 
   return (
-    <motion.div 
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className={`min-h-screen w-full flex flex-col items-center justify-between transition-colors duration-500 relative overflow-hidden
-      ${isDarkMode ? 'bg-[#050505] text-white' : 'bg-gray-50 text-black'}`}>
-      
-      {/* BACKGROUND GRID */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none" 
-           style={{ backgroundImage: `radial-gradient(${isDarkMode ? '#10b981' : '#000'} 0.5px, transparent 0.5px)`, backgroundSize: '30px 30px' }} />
+    <div id="portfolio" className={`w-full transition-colors duration-1000 ${isDarkMode ? 'bg-[#050505]' : 'bg-[#f8f9fa]'}`}>
+      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={containerVars} className={`min-h-screen w-full relative pb-32 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
+        
+        {/* Ambient Glows */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className={`absolute -top-24 -left-24 w-96 h-96 rounded-full blur-[120px] opacity-20 ${isDarkMode ? 'bg-emerald-500' : 'bg-emerald-200'}`} />
+        </div>
 
-      {/* MAIN CONTENT AREA */}
-      <div className="flex-1 flex flex-col items-center justify-center w-full px-4 sm:px-6 z-10 py-12">
-        <motion.div 
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="w-full max-w-3xl text-center"
-        >
-          
-          {/* ANIMATED TECH ICON - Scaled for mobile */}
-          <div className="mb-6 md:mb-8 flex justify-center">
-            <motion.div 
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 6, ease: "linear" }}
-              className="p-3 md:p-4 bg-emerald-500/10 rounded-2xl border border-emerald-500/20"
-            >
-              <svg className="w-8 h-8 md:w-10 md:h-10" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2">
-                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-              </svg>
-            </motion.div>
-          </div>
-
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="inline-block px-3 py-1 mb-4 md:mb-6 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 text-[9px] md:text-[10px] font-bold tracking-[0.2em] uppercase">
-            System Status: Compiling Assets
-          </motion.div>
-
-          {/* HEADLINE: Adjusted responsive sizes to prevent clipping */}
-          <h1 className="text-4xl sm:text-6xl md:text-8xl font-black leading-[0.95] md:leading-[0.9] tracking-tighter uppercase italic mb-6">
-            Case Studies <br />
-            <span className="text-emerald-500">Under_Dev</span>
-          </h1>
-
-          <p className={`text-base md:text-xl font-bold uppercase italic leading-tight tracking-tight mb-8 md:mb-10 max-w-sm md:max-w-md mx-auto
-            ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-            Currently documenting <span className={isDarkMode ? 'text-white' : 'text-black'}>Systeme.io builds</span>. 
-          </p>
-
-          {/* BUTTONS: Full width on mobile, side-by-side on desktop */}
-          <div className="flex flex-col sm:flex-row gap-3 md:gap-5 justify-center items-center w-full max-w-xs mx-auto sm:max-w-none">
-            <motion.button 
-              whileTap={{ scale: 0.95 }}
-              onClick={onBackHome}
-              className={`w-full sm:w-auto px-10 py-4 rounded-full font-black uppercase tracking-[0.1em] text-[10px] md:text-xs transition-all border
-                ${isDarkMode 
-                  ? 'border-white/20 text-white active:bg-white active:text-black' 
-                  : 'border-black/20 text-black active:bg-black active:text-white'}`}
-            >
-              Coming Soon!
-            </motion.button>
-            
-            <motion.button 
-              whileTap={{ scale: 0.95 }}
-              onClick={() => window.open('https://calendly.com/jvbenitez404/discovery-call-with-jay', '_blank')}
-              className="w-full sm:w-auto px-10 py-4 rounded-full font-black uppercase tracking-[0.1em] text-[10px] md:text-xs bg-emerald-500 text-black transition-all shadow-lg active:bg-emerald-400"
-            >
-              Book a Call
-            </motion.button>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* --- MARQUEE BANNER: Optimized for Mobile speed and visibility --- */}
-      <div className="relative w-full py-6 md:py-10 overflow-hidden border-y bg-[#0a0a0a] border-white/10 z-20">
-        <motion.div 
-          className="flex whitespace-nowrap items-center"
-          variants={marqueeVariants}
-          animate="animate"
-        >
-          {/* Using 2 sets with 50% translation is the most stable way to loop */}
-          {[0, 1].map((setIndex) => (
-            <div key={setIndex} className="flex items-center">
-              {[...Array(6)].map((_, i) => (
-                <div key={i} className="flex items-center">
-                  <span className="mx-6 md:mx-12 font-black uppercase text-[10vw] md:text-[3vw] tracking-tighter italic text-white/90">
-                    Contact Me
-                  </span>
-                  <div className="w-2 h-2 md:w-3 md:h-3 rounded-full bg-white"></div>
-                </div>
-              ))}
+        <div className="max-w-7xl mx-auto px-4 md:px-6 pt-32 relative z-10">
+          <header className="flex flex-col mb-16 md:mb-24 gap-6">
+            <div className="max-w-3xl">
+              <motion.div variants={itemVars} className="flex items-center gap-2 mb-4 md:mb-6">
+                <div className="h-[1px] w-8 md:w-12 bg-emerald-500/50" />
+                <span className="text-emerald-500 font-bold text-[10px] md:text-xs tracking-[0.3em] uppercase">The Collection</span>
+              </motion.div>
+              <motion.h1 variants={itemVars} className="text-5xl md:text-8xl font-black tracking-tighter leading-[0.9] mb-6 md:mb-8 font-editorial italic">
+                Digital spaces <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-600">that connect.</span>
+              </motion.h1>
+              <motion.p variants={itemVars} className={`text-lg md:text-xl max-w-xl font-medium leading-relaxed ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+                A curated selection of websites where aesthetics meet seamless functionality.
+              </motion.p>
             </div>
-          ))}
-        </motion.div>
-      </div>
+          </header>
 
-      {/* VERSION LOG - Hidden on very small screens to avoid clutter */}
-      <div className="hidden sm:block absolute bottom-2 left-6 font-mono text-[8px] uppercase tracking-[0.4em] opacity-20 z-30">
-        Build_Log_v2.0.26
-      </div>
-    </motion.div>
+          {/* --- BENTO GRID: 2 COLUMNS ON MOBILE --- */}
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-10">
+            <AnimatePresence>
+              {visibleProjects.map((project, idx) => (
+                <motion.a 
+                  key={project.title}
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial="hidden"
+                  animate="visible"
+                  variants={itemVars}
+                  whileHover={{ y: -8 }}
+                  className={`group relative flex flex-col rounded-[1.5rem] md:rounded-[2.5rem] border transition-all duration-500 ${
+                    isDarkMode ? 'bg-white/[0.02] border-white/5 hover:bg-white/[0.04]' : 'bg-white border-black/[0.03] shadow-sm hover:shadow-xl'
+                  } ${idx % 3 === 0 ? 'col-span-1' : ''}`} // Logic here for bento variety
+                >
+                  <div className="relative aspect-square md:aspect-[16/11] overflow-hidden rounded-t-[1.5rem] md:rounded-t-[2.5rem]">
+                    <img src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-emerald-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                       <span className="bg-emerald-500 text-black px-4 md:px-8 py-2 md:py-3 rounded-full font-bold text-[10px] md:text-xs tracking-tighter transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Open Project</span>
+                    </div>
+                  </div>
+
+                  <div className="p-4 md:p-10 flex-1 flex flex-col">
+                    <div className="flex justify-between items-center mb-2 md:mb-6">
+                      <span className="text-[8px] md:text-[10px] font-black uppercase tracking-wider text-emerald-500 bg-emerald-500/10 px-2 py-1 rounded">{project.category}</span>
+                      <Laptop size={14} className="text-emerald-500 opacity-20 hidden md:block" />
+                    </div>
+                    <h3 className="text-lg md:text-2xl font-black mb-2 md:mb-4 tracking-tight group-hover:text-emerald-500 transition-colors font-editorial italic">{project.title}</h3>
+                    <p className={`text-[11px] md:text-sm leading-relaxed mb-4 md:mb-8 font-medium line-clamp-2 md:line-clamp-none ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>{project.description}</p>
+                    <div className="mt-auto flex flex-wrap gap-1 md:gap-2">
+                      {project.tags.slice(0, 2).map(tag => (
+                        <span key={tag} className={`text-[7px] md:text-[9px] font-bold uppercase tracking-widest px-2 md:px-4 py-1 rounded-full border ${isDarkMode ? 'border-white/5 bg-white/5 text-white/40' : 'border-black/5 bg-slate-50 text-slate-400'}`}>{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                </motion.a>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          {!showAll && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-16 md:mt-20 flex justify-center">
+              <button 
+                onClick={() => setShowAll(true)}
+                className={`group flex items-center gap-3 px-8 py-4 rounded-full border transition-all ${isDarkMode ? 'border-white/10 hover:border-emerald-500 text-white' : 'border-black/10 hover:border-emerald-500 text-slate-900'}`}
+              >
+                <span className="text-[10px] font-black uppercase tracking-widest">See More Work</span>
+                <ChevronDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
+              </button>
+            </motion.div>
+          )}
+        </div>
+
+        {/* Bottom CTA */}
+        <motion.div variants={itemVars} className="max-w-4xl mx-auto px-6 mt-40 text-center">
+          <div className="inline-flex p-3 rounded-2xl bg-emerald-500/10 mb-8 md:mb-10">
+            <Sparkles className="w-6 h-6 md:w-8 md:h-8 text-emerald-500" />
+          </div>
+          <h2 className="text-4xl md:text-6xl font-black mb-6 md:mb-8 tracking-tighter font-editorial italic">
+            Let's build your <br /> <span className="underline decoration-emerald-500/30 underline-offset-[12px]">next chapter.</span>
+          </h2>
+          <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={openModal} className="bg-emerald-500 text-black px-12 md:px-16 py-5 md:py-6 rounded-full font-black text-xs uppercase tracking-widest transition-all">
+            Start a Conversation
+          </motion.button>
+        </motion.div>
+      </motion.div>
+    </div>
   );
 };
 
-export default Work;
+export default Portfolio;

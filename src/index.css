@@ -1,1 +1,117 @@
 @import "tailwindcss";
+
+/* 1. THEME DEFINITIONS - This must come right after tailwind import */
+@theme {
+  /* HORIZONTAL TICKER SPEEDS */
+  --animate-ticker: ticker 30s linear infinite;
+  --animate-ticker-slow: ticker-slow 60s linear infinite;
+
+  /* GIMMICK ANIMATIONS */
+  --animate-shine: shine 3s infinite;
+  
+  /* VERTICAL TICKER */
+  --animate-vertical-ticker: vertical-ticker 40s linear infinite;
+
+  @keyframes ticker {
+    from { transform: translateX(0%); }
+    to { transform: translateX(-50%); }
+  }
+  
+  @keyframes ticker-slow {
+    from { transform: translateX(0%); }
+    to { transform: translateX(-50%); }
+  }
+  
+  @keyframes shine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+  
+  @keyframes vertical-ticker {
+    from { transform: translateY(0%); }
+    to { transform: translateY(-50%); }
+  }
+}
+
+/* 2. GLOBAL VARIABLES */
+:root {
+  --bg-light: #f8f9fa; 
+  --bg-dark: #0a0a0a; 
+  --accent-emerald: #10b981;
+}
+
+/* 3. BASE STYLES */
+body {
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  font-family: 'Inter', sans-serif; 
+  -webkit-font-smoothing: antialiased;
+}
+
+/* THE "EDITORIAL" HEADINGS STYLE */
+h1, h2, .font-editorial {
+  font-family: 'Archivo', sans-serif;
+  letter-spacing: -0.05em; 
+  line-height: 0.9;
+}
+
+.dark-mode { 
+  background-color: var(--bg-dark) !important; 
+  color: #ffffff; 
+}
+
+.light-mode { 
+  background-color: var(--bg-light) !important; 
+  color: #0f172a; 
+}
+
+/* 4. UTILITIES */
+@layer utilities {
+  .pause-on-hover:hover {
+    animation-play-state: paused;
+  }
+
+  .mask-vertical-fade {
+    mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(16, 185, 129, 0.3); 
+    border-radius: 20px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #10b981;
+  }
+
+  /* TOGGLE SWITCH UTILITIES */
+  .toggle-switch {
+    @apply w-12 h-6 bg-gray-200 dark:bg-white/10 rounded-full relative cursor-pointer transition-all duration-300 border border-transparent dark:border-white/5;
+  }
+  .toggle-switch-active { 
+    @apply bg-emerald-500/20 border-emerald-500/30; 
+  }
+  .toggle-knob {
+    @apply w-4 h-4 bg-white dark:bg-emerald-500 rounded-full absolute top-[3px] left-[4px] transition-transform duration-300 shadow-md;
+  }
+  .toggle-knob-toggled { 
+    transform: translateX(24px); 
+  }
+}
+
+/* 5. MISC */
+.vertical-text-open {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.overflow-x-hidden {
+  overflow-x: hidden;
+}
